@@ -671,13 +671,22 @@
         padding: .9rem 1.1rem; border-top: 1px solid rgba(255,255,255,.12); background: #070707;
       }
       .motion-bar p { margin: 0; color: var(--muted); font-size: .88rem; }
-      .motion-replay {
-        appearance: none; cursor: pointer; min-height: 46px; padding: .6rem 1.3rem;
-        background: var(--cyan); border: 1px solid var(--cyan); color: #03141a;
+      .motion-bar p strong { color: var(--cyan); font-weight: 700; }
+      .motion-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+      .motion-cta {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .6rem 1.3rem;
+        background: var(--cyan); border: 1px solid var(--cyan); color: #03141a; text-decoration: none;
         font-family: var(--font-display); font-weight: 800; font-size: .8rem;
         letter-spacing: .12em; text-transform: uppercase;
       }
-      .motion-replay:hover { background: #4de3ff; border-color: #4de3ff; }
+      .motion-cta:hover { background: #4de3ff; border-color: #4de3ff; }
+      .motion-replay {
+        appearance: none; cursor: pointer; min-height: 46px; padding: .6rem 1.3rem;
+        background: transparent; border: 1px solid rgba(255,255,255,.28); color: var(--ink);
+        font-family: var(--font-display); font-weight: 800; font-size: .8rem;
+        letter-spacing: .12em; text-transform: uppercase;
+      }
+      .motion-replay:hover { border-color: var(--cyan); color: var(--cyan); }
       .motion-static { display: none; }
       .motion-shell.no-anim .motion-frame { cursor: default; }
       .motion-shell.no-anim #motion-stage { display: none; }
@@ -818,9 +827,9 @@
           <div class="section-head reveal">
             <div class="rule" aria-hidden="true"></div>
             <h2>ICEDRINK em movimento</h2>
-            <p class="lead">O efeito do perfil em <strong>30 segundos</strong>: foco, energia, temperatura, entrega em minutos e a marca no final. A animação <strong>começa sozinha</strong> quando você chega aqui — toque no palco ou no botão para <strong>ver de novo</strong>.</p>
+            <p class="lead">Bateu a sede? A ICEDRINK entrega a sua bebida <strong>gelada até o último gole</strong>, direto na sua porta — e em pedidos acima de <strong>R$ 99 o frete é grátis</strong>. Pague com <strong>cartão ou Pix</strong> e receba sem sair de casa.</p>
           </div>
-          <div class="motion-shell reveal" id="motion-shell">
+          <div class="motion-shell" id="motion-shell">
             <div class="motion-frame" id="motion-frame" role="img" aria-label="Animação de 30 segundos da ICEDRINK: foco, energia, bebida gelada, entrega rápida e o logo no final">
               <div id="motion-stage" aria-hidden="true">
                 <div class="mx-sc" id="m-s0"></div>
@@ -838,8 +847,11 @@
               </div>
             </div>
             <div class="motion-bar">
-              <p>Animação de 30 segundos · toque no palco para reiniciar</p>
-              <button type="button" class="motion-replay" id="motion-replay">↻ Ver de novo</button>
+              <p class="motion-hook"><strong>Frete grátis</strong> em pedidos acima de R$ 99 · pague com cartão ou Pix</p>
+              <div class="motion-actions">
+                <a class="motion-cta" href="#loja">Pedir agora</a>
+                <button type="button" class="motion-replay" id="motion-replay">↻ Ver de novo</button>
+              </div>
             </div>
           </div>
         </div>
